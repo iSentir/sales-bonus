@@ -1,0 +1,23 @@
+{
+  "name": "sales-bonus",
+  "version": "1.0.0",
+  "description": "5 спринт, модуль JS",
+  "homepage": "https://github.com/iSentir/sales-bonus#readme",
+  "bugs": {
+    "url": "https://github.com/iSentir/sales-bonus/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iSentir/sales-bonus.git"
+  },
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "check": "prettier --check './src/**/*.js'",
+    "format": "prettier --write './src/**/*.js'"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.1"
+  }
+}
