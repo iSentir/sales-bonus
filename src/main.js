@@ -7,7 +7,7 @@
 function calculateSimpleRevenue(purchase, _product) {
   // @TODO: Расчет выручки от операции
   const { discount, sale_price, quantity } = purchase;
-  const discountPercent = 1 - discount / 100;
+  const discountPercent = 1 - (discount ?? 0) / 100;
 
   return sale_price * quantity * discountPercent;
 }
@@ -56,12 +56,8 @@ function analyzeSalesData(data, options) {
     throw new Error('Некорректные входные данные');
   }
 
-  if (!options || typeof options !== 'object') {
-    throw new Error('Функции (options) не определены');
-  }
-
   // @TODO: Проверка наличия опций
-  const { calculateRevenue, calculateBonus } = options;
+  const { calculateRevenue, calculateBonus } = options ?? {};
   if (
     typeof calculateRevenue !== 'function' ||
     typeof calculateBonus !== 'function'
@@ -86,12 +82,8 @@ function analyzeSalesData(data, options) {
   const sellerIndex = Object.fromEntries(
     sellerStats.map((item) => [item.seller_id, item])
   );
-  const productIndex = data.products.reduce(
-    (result, item) => ({
-      ...result,
-      [item.sku]: item,
-    }),
-    {}
+  const productIndex = Object.fromEntries(
+    data.products.map((item) => [item.sku, item])
   );
 
   // @TODO: Расчет выручки и прибыли для каждого продавца
